@@ -1,0 +1,12 @@
+# ============================================================
+# Database Configuration (Template)
+# ============================================================
+# Copy this file to db.properties and update with your MySQL settings.
+# Do NOT commit db.properties with real credentials to version control.
+# ============================================================
+
+db.driver=com.mysql.cj.jdbc.Driver
+db.url=jdbc:mysql://localhost:3306/gymnastics_centre?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+db.username=root
+db.password=your_mysql_password
+db.poolSize=10

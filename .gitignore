@@ -1,0 +1,18 @@
+# Maven build output
+target/
+
+# Database credentials (keep template or local config out of GitHub if sensitive)
+# Local db.properties is ignored; use db.properties.example as a template
+src/main/resources/db.properties
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS files
+.DS_Store
+Thumbs.db
