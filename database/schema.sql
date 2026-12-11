@@ -198,12 +198,99 @@ CREATE TABLE centre_settings (
 
 -- ============================================================
 -- SAMPLE DATA
--- All names and details are entirely fictional.
 -- ============================================================
 
 -- -------------------------------------------------------
--- Default admin account
--- Password: admin123 (BCrypt hashed)
+-- User accounts (all demo passwords: admin123, BCrypt hashed)
 -- -------------------------------------------------------
 INSERT INTO users (username, password_hash, full_name, email, role, is_active) VALUES
-('admin',    '$2a$10$2M/hzergmKUcuqhdWVtQhOiqEgWmhskML22LoKHSTnF0GKjWeFmYG', 'System Administrator', 'admin@gymcentre.com',       'ADMIN', 1);
+('admin',         '$2a$10$2M/hzergmKUcuqhdWVtQhOiqEgWmhskML22LoKHSTnF0GKjWeFmYG', 'System Administrator', 'admin@fusiongymnastics.co.za',           'ADMIN', 1),
+('thabitha',      '$2a$10$2M/hzergmKUcuqhdWVtQhOiqEgWmhskML22LoKHSTnF0GKjWeFmYG', 'Thabitha Muduvhadzi',  'thabitha.muduvhadzi@fusiongymnastics.co.za', 'ADMIN', 1),
+('jane.louw',     '$2a$10$2M/hzergmKUcuqhdWVtQhOiqEgWmhskML22LoKHSTnF0GKjWeFmYG', 'Jane Louw',            'jane.louw@fusiongymnastics.co.za',       'COACH', 1),
+('andries.pitsi', '$2a$10$2M/hzergmKUcuqhdWVtQhOiqEgWmhskML22LoKHSTnF0GKjWeFmYG', 'Andries Pitsi',        'andries.pitsi@fusiongymnastics.co.za',   'COACH', 1);
+
+-- -------------------------------------------------------
+-- Coaches (linked to coach user accounts)
+-- -------------------------------------------------------
+INSERT INTO coaches (user_id, first_name, last_name, email, phone, specialization, date_of_birth, hire_date, is_active) VALUES
+(3, 'Jane',    'Louw',  'jane.louw@fusiongymnastics.co.za',     '+27 82 410 3321', 'Artistic & Floor Gymnastics', '1992-05-14', '2022-01-10', 1),
+(4, 'Andries', 'Pitsi', 'andries.pitsi@fusiongymnastics.co.za', '+27 83 519 7842', 'Vault, Rings & Tumbling',     '1990-11-03', '2023-03-01', 1);
+
+-- -------------------------------------------------------
+-- Gymnasts
+-- -------------------------------------------------------
+INSERT INTO gymnasts (first_name, last_name, date_of_birth, gender, email, phone, address, emergency_contact_name, emergency_contact_phone, skill_level, enrollment_date, is_active, notes) VALUES
+('Shamain', 'Mohlala', '2011-04-18', 'Female', 'shamain.mohlala@example.com', '+27 72 301 4412', '42 Acacia Avenue, Polokwane',  'Grace Mohlala',   '+27 82 301 9900', 'Intermediate', '2026-02-10', 1, 'Strong floor routine and beam balance.'),
+('Khuliso', 'Mamburu', '2009-08-25', 'Male',   'khuliso.mamburu@example.com', '+27 76 882 1190', '19 Protea Street, Polokwane',  'Ndivhuwo Mamburu','+27 84 882 5501', 'Advanced',     '2025-09-01', 1, 'Preparing for regional vault and tumbling qualifiers.'),
+('Swaiba',  'Patel',   '2014-01-12', 'Female', 'swaiba.patel@example.com',    '+27 71 645 2098', '88 Marula Crescent, Polokwane','Yusuf Patel',     '+27 82 645 7711', 'Beginner',     '2026-06-15', 1, 'Building foundational flexibility and cartwheel technique.');
+
+-- -------------------------------------------------------
+-- Training Groups
+-- -------------------------------------------------------
+INSERT INTO training_groups (group_name, description, skill_level, max_capacity, is_active) VALUES
+('Junior Foundations',          'Introductory floor, balance, and coordination skills for new gymnasts.', 'Beginner',     15, 1),
+('Intermediate Artistic Squad', 'Structured beam, uneven bars, and artistic floor choreography.',         'Intermediate', 12, 1),
+('Senior Tumbling & Vault',     'High-intensity vault, rings, and competition tumbling preparation.',       'Advanced',     10, 1);
+
+-- -------------------------------------------------------
+-- Group Coach & Gymnast Assignments
+-- -------------------------------------------------------
+INSERT INTO group_coaches (group_id, coach_id, assigned_date) VALUES
+(1, 1, '2026-01-15'),
+(2, 1, '2026-01-15'),
+(3, 2, '2026-01-15');
+
+INSERT INTO group_gymnasts (group_id, gymnast_id, assigned_date) VALUES
+(1, 3, '2026-06-15'),
+(2, 1, '2026-02-10'),
+(3, 2, '2025-09-05'),
+(3, 1, '2026-08-01');
+
+-- -------------------------------------------------------
+-- Training Sessions (past completed + upcoming scheduled)
+-- -------------------------------------------------------
+INSERT INTO training_sessions (group_id, coach_id, session_date, start_time, end_time, location, status, notes) VALUES
+(1, 1, DATE_SUB(CURDATE(), INTERVAL 6 DAY), '15:00:00', '16:30:00', 'Main Hall A',         'Completed', 'Basic rolls, handstands, and warm-up drills.'),
+(2, 1, DATE_SUB(CURDATE(), INTERVAL 4 DAY), '16:30:00', '18:00:00', 'Beam & Bars Studio',  'Completed', 'Beam dismounts and floor routine transitions.'),
+(3, 2, DATE_SUB(CURDATE(), INTERVAL 2 DAY), '17:00:00', '18:45:00', 'Vault & Tumbling Pit','Completed', 'Vault approach speed and tucked somersaults.'),
+(1, 1, DATE_ADD(CURDATE(), INTERVAL 1 DAY), '15:00:00', '16:30:00', 'Main Hall A',         'Scheduled', 'Flexibility and cartwheel progression.'),
+(2, 1, DATE_ADD(CURDATE(), INTERVAL 2 DAY), '16:30:00', '18:00:00', 'Beam & Bars Studio',  'Scheduled', 'Choreography timing and bar swings.'),
+(3, 2, DATE_ADD(CURDATE(), INTERVAL 3 DAY), '17:00:00', '18:45:00', 'Vault & Tumbling Pit','Scheduled', 'Competition vault scoring practice.'),
+(3, 2, DATE_ADD(CURDATE(), INTERVAL 5 DAY), '09:00:00', '11:00:00', 'Main Hall A',         'Scheduled', 'Weekend conditioning and strength circuit.');
+
+-- -------------------------------------------------------
+-- Attendance (for completed sessions)
+-- -------------------------------------------------------
+INSERT INTO attendance (session_id, gymnast_id, status, recorded_by, notes) VALUES
+(1, 3, 'Present', 3, 'Great energy and focus.'),
+(2, 1, 'Present', 3, 'Completed full beam sequence cleanly.'),
+(3, 2, 'Present', 4, 'Consistent vault landings.'),
+(3, 1, 'Absent',  4, 'Excused - school athletics event.');
+
+-- -------------------------------------------------------
+-- Memberships (active, expiring soon, and expired)
+-- -------------------------------------------------------
+INSERT INTO memberships (gymnast_id, membership_type, start_date, end_date, status, fee, notes) VALUES
+(1, 'Quarterly', DATE_SUB(CURDATE(), INTERVAL 75 DAY),  DATE_ADD(CURDATE(), INTERVAL 15 DAY),  'Active',  950.00,  'Term renewal due soon.'),
+(2, 'Annual',    DATE_SUB(CURDATE(), INTERVAL 185 DAY), DATE_ADD(CURDATE(), INTERVAL 180 DAY), 'Active',  3200.00, 'Full-year squad membership paid.'),
+(3, 'Monthly',   DATE_SUB(CURDATE(), INTERVAL 60 DAY),  DATE_SUB(CURDATE(), INTERVAL 30 DAY),  'Expired', 350.00,  'Initial starter month completed.'),
+(3, 'Monthly',   DATE_SUB(CURDATE(), INTERVAL 8 DAY),   DATE_ADD(CURDATE(), INTERVAL 22 DAY),  'Active',  350.00,  'Current monthly plan.');
+
+-- -------------------------------------------------------
+-- Centre Settings
+-- -------------------------------------------------------
+INSERT INTO centre_settings (setting_key, setting_value) VALUES
+('centre_name',    'Fusion Gymnastics Centre'),
+('centre_address', '124 Olympic Way, Polokwane, 0699'),
+('centre_phone',   '+27 15 290 4410'),
+('centre_email',   'info@fusiongymnastics.co.za'),
+('centre_website', 'https://fusiongymnastics.co.za');
+
+-- -------------------------------------------------------
+-- Activity Logs
+-- -------------------------------------------------------
+INSERT INTO activity_logs (user_id, action, details, ip_address) VALUES
+(2, 'UPDATE_SETTINGS',   'Configured Fusion Gymnastics Centre profile.',                                '127.0.0.1'),
+(2, 'CREATE_GYMNAST',    'Enrolled gymnasts Shamain Mohlala, Khuliso Mamburu, and Swaiba Patel.',       '127.0.0.1'),
+(3, 'RECORD_ATTENDANCE', 'Recorded attendance for Junior Foundations and Intermediate Artistic Squad.', '127.0.0.1'),
+(4, 'SCHEDULE_SESSION',  'Scheduled Senior Tumbling & Vault sessions for the week.',                    '127.0.0.1');
