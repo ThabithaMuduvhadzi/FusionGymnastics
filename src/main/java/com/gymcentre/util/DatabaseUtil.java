@@ -21,26 +21,38 @@ public class DatabaseUtil {
     private static String USERNAME;
     private static String PASSWORD;
 
-    // Load database properties once when the class is first used
+    // Load database properties from environment variables (for cloud hosting) or db.properties
     static {
-        try (InputStream input = DatabaseUtil.class.getClassLoader()
-                .getResourceAsStream("db.properties")) {
+        try {
+            String envUrl = System.getenv("DB_URL");
+            if (envUrl != null && !envUrl.trim().isEmpty()) {
+                String envDriver = System.getenv("DB_DRIVER");
+                String driver = (envDriver != null && !envDriver.trim().isEmpty())
+                        ? envDriver.trim() : "com.mysql.cj.jdbc.Driver";
+                URL = envUrl.trim();
+                USERNAME = System.getenv("DB_USERNAME");
+                PASSWORD = System.getenv("DB_PASSWORD");
+                Class.forName(driver);
+            } else {
+                try (InputStream input = DatabaseUtil.class.getClassLoader()
+                        .getResourceAsStream("db.properties")) {
 
-            if (input == null) {
-                throw new RuntimeException("db.properties not found on classpath.");
+                    if (input == null) {
+                        throw new RuntimeException("db.properties not found on classpath.");
+                    }
+
+                    Properties props = new Properties();
+                    props.load(input);
+
+                    String driver = props.getProperty("db.driver");
+                    URL = props.getProperty("db.url");
+                    USERNAME = props.getProperty("db.username");
+                    PASSWORD = props.getProperty("db.password");
+
+                    // Register the JDBC driver
+                    Class.forName(driver);
+                }
             }
-
-            Properties props = new Properties();
-            props.load(input);
-
-            String driver = props.getProperty("db.driver");
-            URL = props.getProperty("db.url");
-            USERNAME = props.getProperty("db.username");
-            PASSWORD = props.getProperty("db.password");
-
-            // Register the JDBC driver
-            Class.forName(driver);
-
         } catch (Exception e) {
             throw new RuntimeException("Failed to initialise database configuration.", e);
         }
