@@ -5,15 +5,15 @@
                              http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
          version="4.0">
 
-    <display-name>Gymnastics Centre Management System</display-name>
-    <description>Web-based management system for gymnastics centres.</description>
+    <display-name>TL Fusion Gymnastics</display-name>
+    <description>Web-based management system for TL Fusion Gymnastics.</description>
 
     <!-- ============================= -->
     <!-- Context Parameters             -->
     <!-- ============================= -->
     <context-param>
         <param-name>appName</param-name>
-        <param-value>Gymnastics Centre Management System</param-value>
+        <param-value>TL Fusion Gymnastics</param-value>
     </context-param>
 
     <!-- ============================= -->

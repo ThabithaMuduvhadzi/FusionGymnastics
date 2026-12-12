@@ -1,4 +1,4 @@
-# Gymnastics Centre Management System
+# TL Fusion Gymnastics Management System
 
 A responsive web-based management system built with **Java 21 Servlets**, **JSP/JSTL**, **JDBC**, **MySQL**, **Apache Maven**, and **Bootstrap 5** following the **MVC** architecture.
 

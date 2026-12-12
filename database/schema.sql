@@ -280,7 +280,7 @@ INSERT INTO memberships (gymnast_id, membership_type, start_date, end_date, stat
 -- Centre Settings
 -- -------------------------------------------------------
 INSERT INTO centre_settings (setting_key, setting_value) VALUES
-('centre_name',    'Fusion Gymnastics Centre'),
+('centre_name',    'TL Fusion Gymnastics'),
 ('centre_address', '124 Olympic Way, Polokwane, 0699'),
 ('centre_phone',   '+27 15 290 4410'),
 ('centre_email',   'info@fusiongymnastics.co.za'),
@@ -290,7 +290,7 @@ INSERT INTO centre_settings (setting_key, setting_value) VALUES
 -- Activity Logs
 -- -------------------------------------------------------
 INSERT INTO activity_logs (user_id, action, details, ip_address) VALUES
-(2, 'UPDATE_SETTINGS',   'Configured Fusion Gymnastics Centre profile.',                                '127.0.0.1'),
+(2, 'UPDATE_SETTINGS',   'Configured TL Fusion Gymnastics profile.',                                   '127.0.0.1'),
 (2, 'CREATE_GYMNAST',    'Enrolled gymnasts Shamain Mohlala, Khuliso Mamburu, and Swaiba Patel.',       '127.0.0.1'),
 (3, 'RECORD_ATTENDANCE', 'Recorded attendance for Junior Foundations and Intermediate Artistic Squad.', '127.0.0.1'),
 (4, 'SCHEDULE_SESSION',  'Scheduled Senior Tumbling & Vault sessions for the week.',                    '127.0.0.1');

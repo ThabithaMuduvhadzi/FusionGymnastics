@@ -6,7 +6,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>${not empty pageTitle ? pageTitle : 'Dashboard'} - Gymnastics Centre</title>
+    <title>${not empty pageTitle ? pageTitle : 'Dashboard'} - TL Fusion Gymnastics</title>
 
     <!-- Google Fonts: Nunito -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,7 +36,7 @@
         <div class="sidebar-brand">
             <a href="${pageContext.request.contextPath}/dashboard" class="text-white text-decoration-none d-flex align-items-center gap-2">
                 <img src="${pageContext.request.contextPath}/assets/img/logo.png" alt="Logo" class="sidebar-logo">
-                <span class="fw-bold">Stellar Gym</span>
+                <span class="fw-bold" style="font-size: 0.98rem;">TL Fusion Gymnastics</span>
             </a>
         </div>
 

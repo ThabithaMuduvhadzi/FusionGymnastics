@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign In - Stellar Gymnastics Centre</title>
+    <title>Sign In - TL Fusion Gymnastics</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
@@ -120,8 +120,8 @@
     <div class="login-wrapper">
         <div class="login-brand">
             <div class="brand-content">
-                <img src="${pageContext.request.contextPath}/assets/img/logo.png" alt="Stellar Gymnastics Centre Logo" class="brand-logo">
-                <h1>Stellar Gymnastics Centre</h1>
+                <img src="${pageContext.request.contextPath}/assets/img/logo.png" alt="TL Fusion Gymnastics Logo" class="brand-logo">
+                <h1>TL Fusion Gymnastics</h1>
                 <p>Empowering athletes to reach for the stars, one routine at a time.</p>
                 <div class="brand-features">
                     <div class="feature-item"><i class="bi bi-check-circle-fill"></i><span>Manage gymnasts &amp; coaches</span></div>
@@ -175,7 +175,7 @@
                 </form>
 
                 <div class="text-center mt-4">
-                    <small class="text-muted">&copy; 2026 Stellar Gymnastics Centre</small>
+                    <small class="text-muted">&copy; 2026 TL Fusion Gymnastics</small>
                 </div>
             </div>
         </div>

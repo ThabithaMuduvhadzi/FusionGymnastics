@@ -4,7 +4,7 @@
         <!-- Footer -->
         <footer class="app-footer">
             <div class="small text-muted">
-                &copy; 2026 Stellar Gymnastics Centre Management System. All rights reserved.
+                &copy; 2026 TL Fusion Gymnastics Management System. All rights reserved.
             </div>
         </footer>
     </div>

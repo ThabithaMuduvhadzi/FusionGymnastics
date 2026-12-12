@@ -10,7 +10,7 @@
     <version>1.0-SNAPSHOT</version>
     <packaging>war</packaging>
 
-    <name>Gymnastics Centre Management System</name>
+    <name>TL Fusion Gymnastics</name>
     <description>
         A web-based management system for gymnastics centres to manage
         gymnasts, coaches, training groups, schedules, attendance and memberships.
