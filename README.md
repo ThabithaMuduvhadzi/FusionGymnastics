@@ -39,13 +39,15 @@ mysql -u root -p < database/schema.sql
 This creates the `gymnastics_centre` database, all 11 tables, and sample fictional records.
 
 ### 3. Configure Database Credentials
-Edit `src/main/resources/db.properties` with your MySQL username and password:
+Copy `src/main/resources/db.properties.example` to `src/main/resources/db.properties` and update it with your MySQL username and password:
 ```properties
 db.driver=com.mysql.cj.jdbc.Driver
 db.url=jdbc:mysql://localhost:3306/gymnastics_centre?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
 db.username=root
 db.password=your_mysql_password
 ```
+
+For cloud/Docker hosting (such as Render with Aiven MySQL), set `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` as environment variables instead of `db.properties`.
 
 ### 4. Build the WAR File
 ```powershell
@@ -61,26 +63,25 @@ This generates `target/gymnastics-centre.war`.
    http://localhost:8080/gymnastics-centre/
    ```
 
-## Default Test Accounts
+## Demo Accounts
 
-All sample accounts in `database/schema.sql` use the password: **`admin123`**
+All accounts seeded by `database/schema.sql` use BCrypt-hashed passwords:
 
-| Username | Role | Description |
-|----------|------|-------------|
-| `admin` | `ADMIN` | Full system administrator |
-| `coach_jm` | `COACH` | Coach Jane Morrison |
-| `coach_pk` | `COACH` | Coach Peter Klein |
-| `coach_sr` | `COACH` | Coach Sarah Roberts |
-| `coach_dl` | `COACH` | Coach David Lawson |
+| Username | Password | Role | Name |
+|----------|----------|------|------|
+| `admin` | `admin123` | `ADMIN` | System Administrator |
+| `thabitha` | `admin123` | `ADMIN` | Thabitha Muduvhadzi |
+| `jane.louw` | `coach123` | `COACH` | Jane Louw |
+| `andries.pitsi` | `coach456` | `COACH` | Andries Pitsi |
 
 ## Pushing to GitHub
 
-Before pushing to GitHub, make sure you don't expose your real MySQL password in `src/main/resources/db.properties`.
+`src/main/resources/db.properties` is listed in `.gitignore` so local database credentials are never committed.
 ```bash
 git init
 git add .
-git commit -m "Initial commit: Gymnastics Centre Management System"
+git commit -m "Initial commit: TL Fusion Gymnastics Management System"
 git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/gymnastics-centre.git
+git remote add origin https://github.com/ThabithaMuduvhadzi/FusionGymnastics.git
 git push -u origin main
 ```

@@ -1,21 +1,9 @@
--- ============================================================
--- Gymnastics Centre Management System - Database Schema
--- ============================================================
--- This script creates the database, tables, and sample data.
--- Run this script in MySQL before deploying the application.
--- ============================================================
-
--- Create the database
 CREATE DATABASE IF NOT EXISTS gymnastics_centre
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_unicode_ci;
 
 USE gymnastics_centre;
 
--- ============================================================
--- TABLE: users
--- Stores user accounts for authentication and authorisation.
--- ============================================================
 CREATE TABLE users (
     user_id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
@@ -26,12 +14,8 @@ CREATE TABLE users (
     is_active TINYINT(1) NOT NULL DEFAULT 1,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
+);
 
--- ============================================================
--- TABLE: coaches
--- Stores coach personal details. Linked to a user account.
--- ============================================================
 CREATE TABLE coaches (
     coach_id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT,
@@ -46,12 +30,8 @@ CREATE TABLE coaches (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE SET NULL
-) ENGINE=InnoDB;
+);
 
--- ============================================================
--- TABLE: gymnasts
--- Stores gymnast personal details and enrolment information.
--- ============================================================
 CREATE TABLE gymnasts (
     gymnast_id INT AUTO_INCREMENT PRIMARY KEY,
     first_name VARCHAR(50) NOT NULL,
@@ -69,12 +49,8 @@ CREATE TABLE gymnasts (
     notes TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
+);
 
--- ============================================================
--- TABLE: training_groups
--- Stores training group details and capacity.
--- ============================================================
 CREATE TABLE training_groups (
     group_id INT AUTO_INCREMENT PRIMARY KEY,
     group_name VARCHAR(100) NOT NULL,
@@ -84,12 +60,8 @@ CREATE TABLE training_groups (
     is_active TINYINT(1) NOT NULL DEFAULT 1,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
+);
 
--- ============================================================
--- TABLE: group_gymnasts
--- Many-to-many link between training groups and gymnasts.
--- ============================================================
 CREATE TABLE group_gymnasts (
     id INT AUTO_INCREMENT PRIMARY KEY,
     group_id INT NOT NULL,
@@ -98,12 +70,8 @@ CREATE TABLE group_gymnasts (
     FOREIGN KEY (group_id) REFERENCES training_groups(group_id) ON DELETE CASCADE,
     FOREIGN KEY (gymnast_id) REFERENCES gymnasts(gymnast_id) ON DELETE CASCADE,
     UNIQUE KEY uk_group_gymnast (group_id, gymnast_id)
-) ENGINE=InnoDB;
+);
 
--- ============================================================
--- TABLE: group_coaches
--- Many-to-many link between training groups and coaches.
--- ============================================================
 CREATE TABLE group_coaches (
     id INT AUTO_INCREMENT PRIMARY KEY,
     group_id INT NOT NULL,
@@ -112,12 +80,8 @@ CREATE TABLE group_coaches (
     FOREIGN KEY (group_id) REFERENCES training_groups(group_id) ON DELETE CASCADE,
     FOREIGN KEY (coach_id) REFERENCES coaches(coach_id) ON DELETE CASCADE,
     UNIQUE KEY uk_group_coach (group_id, coach_id)
-) ENGINE=InnoDB;
+);
 
--- ============================================================
--- TABLE: training_sessions
--- Stores scheduled training sessions with date, time and venue.
--- ============================================================
 CREATE TABLE training_sessions (
     session_id INT AUTO_INCREMENT PRIMARY KEY,
     group_id INT NOT NULL,
@@ -132,12 +96,8 @@ CREATE TABLE training_sessions (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (group_id) REFERENCES training_groups(group_id) ON DELETE CASCADE,
     FOREIGN KEY (coach_id) REFERENCES coaches(coach_id) ON DELETE SET NULL
-) ENGINE=InnoDB;
+);
 
--- ============================================================
--- TABLE: attendance
--- Records gymnast attendance for each training session.
--- ============================================================
 CREATE TABLE attendance (
     attendance_id INT AUTO_INCREMENT PRIMARY KEY,
     session_id INT NOT NULL,
@@ -150,12 +110,8 @@ CREATE TABLE attendance (
     FOREIGN KEY (gymnast_id) REFERENCES gymnasts(gymnast_id) ON DELETE CASCADE,
     FOREIGN KEY (recorded_by) REFERENCES users(user_id) ON DELETE SET NULL,
     UNIQUE KEY uk_session_gymnast (session_id, gymnast_id)
-) ENGINE=InnoDB;
+);
 
--- ============================================================
--- TABLE: memberships
--- Tracks gymnast membership periods, types and fees.
--- ============================================================
 CREATE TABLE memberships (
     membership_id INT AUTO_INCREMENT PRIMARY KEY,
     gymnast_id INT NOT NULL,
@@ -168,12 +124,8 @@ CREATE TABLE memberships (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (gymnast_id) REFERENCES gymnasts(gymnast_id) ON DELETE CASCADE
-) ENGINE=InnoDB;
+);
 
--- ============================================================
--- TABLE: activity_logs
--- Records user actions for auditing purposes.
--- ============================================================
 CREATE TABLE activity_logs (
     log_id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT,
@@ -182,59 +134,36 @@ CREATE TABLE activity_logs (
     ip_address VARCHAR(45),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE SET NULL
-) ENGINE=InnoDB;
+);
 
--- ============================================================
--- TABLE: centre_settings
--- Stores configurable centre information as key-value pairs.
--- ============================================================
 CREATE TABLE centre_settings (
     setting_id INT AUTO_INCREMENT PRIMARY KEY,
     setting_key VARCHAR(50) NOT NULL UNIQUE,
     setting_value TEXT,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
+);
 
-
--- ============================================================
--- SAMPLE DATA
--- ============================================================
-
--- -------------------------------------------------------
--- User accounts (all demo passwords: admin123, BCrypt hashed)
--- -------------------------------------------------------
+-- Demo passwords: admin/thabitha = admin123, jane.louw = coach123, andries.pitsi = coach456
 INSERT INTO users (username, password_hash, full_name, email, role, is_active) VALUES
-('admin',         '$2a$10$2M/hzergmKUcuqhdWVtQhOiqEgWmhskML22LoKHSTnF0GKjWeFmYG', 'System Administrator', 'admin@fusiongymnastics.co.za',           'ADMIN', 1),
-('thabitha',      '$2a$10$2M/hzergmKUcuqhdWVtQhOiqEgWmhskML22LoKHSTnF0GKjWeFmYG', 'Thabitha Muduvhadzi',  'thabitha.muduvhadzi@fusiongymnastics.co.za', 'ADMIN', 1),
-('jane.louw',     '$2a$10$2M/hzergmKUcuqhdWVtQhOiqEgWmhskML22LoKHSTnF0GKjWeFmYG', 'Jane Louw',            'jane.louw@fusiongymnastics.co.za',       'COACH', 1),
-('andries.pitsi', '$2a$10$2M/hzergmKUcuqhdWVtQhOiqEgWmhskML22LoKHSTnF0GKjWeFmYG', 'Andries Pitsi',        'andries.pitsi@fusiongymnastics.co.za',   'COACH', 1);
+('admin',         '$2a$10$BjWTl5cl5rTmoEZ6hLB3G.2lub1RgGi/OdW7n3AFAosAJB.BGBa9a', 'System Administrator', 'admin@fusiongymnastics.co.za',               'ADMIN', 1),
+('thabitha',      '$2a$10$BjWTl5cl5rTmoEZ6hLB3G.2lub1RgGi/OdW7n3AFAosAJB.BGBa9a', 'Thabitha Muduvhadzi',  'thabitha.muduvhadzi@fusiongymnastics.co.za', 'ADMIN', 1),
+('jane.louw',     '$2a$10$UQ5UY8oSpmvkAAC.i95l/ukf8fQi7MgjfZ2hOgkuaODqh0jQqciRy', 'Jane Louw',            'jane.louw@fusiongymnastics.co.za',           'COACH', 1),
+('andries.pitsi', '$2a$10$NO8vjYDlhqkhI/qu3DX49eDu2jfxl8pG.dobNGSZ5kksxOStgPG5e', 'Andries Pitsi',        'andries.pitsi@fusiongymnastics.co.za',       'COACH', 1);
 
--- -------------------------------------------------------
--- Coaches (linked to coach user accounts)
--- -------------------------------------------------------
 INSERT INTO coaches (user_id, first_name, last_name, email, phone, specialization, date_of_birth, hire_date, is_active) VALUES
 (3, 'Jane',    'Louw',  'jane.louw@fusiongymnastics.co.za',     '+27 82 410 3321', 'Artistic & Floor Gymnastics', '1992-05-14', '2022-01-10', 1),
 (4, 'Andries', 'Pitsi', 'andries.pitsi@fusiongymnastics.co.za', '+27 83 519 7842', 'Vault, Rings & Tumbling',     '1990-11-03', '2023-03-01', 1);
 
--- -------------------------------------------------------
--- Gymnasts
--- -------------------------------------------------------
 INSERT INTO gymnasts (first_name, last_name, date_of_birth, gender, email, phone, address, emergency_contact_name, emergency_contact_phone, skill_level, enrollment_date, is_active, notes) VALUES
 ('Shamain', 'Mohlala', '2011-04-18', 'Female', 'shamain.mohlala@example.com', '+27 72 301 4412', '42 Acacia Avenue, Polokwane',  'Grace Mohlala',   '+27 82 301 9900', 'Intermediate', '2026-02-10', 1, 'Strong floor routine and beam balance.'),
 ('Khuliso', 'Mamburu', '2009-08-25', 'Male',   'khuliso.mamburu@example.com', '+27 76 882 1190', '19 Protea Street, Polokwane',  'Ndivhuwo Mamburu','+27 84 882 5501', 'Advanced',     '2025-09-01', 1, 'Preparing for regional vault and tumbling qualifiers.'),
 ('Swaiba',  'Patel',   '2014-01-12', 'Female', 'swaiba.patel@example.com',    '+27 71 645 2098', '88 Marula Crescent, Polokwane','Yusuf Patel',     '+27 82 645 7711', 'Beginner',     '2026-06-15', 1, 'Building foundational flexibility and cartwheel technique.');
 
--- -------------------------------------------------------
--- Training Groups
--- -------------------------------------------------------
 INSERT INTO training_groups (group_name, description, skill_level, max_capacity, is_active) VALUES
 ('Junior Foundations',          'Introductory floor, balance, and coordination skills for new gymnasts.', 'Beginner',     15, 1),
 ('Intermediate Artistic Squad', 'Structured beam, uneven bars, and artistic floor choreography.',         'Intermediate', 12, 1),
 ('Senior Tumbling & Vault',     'High-intensity vault, rings, and competition tumbling preparation.',       'Advanced',     10, 1);
 
--- -------------------------------------------------------
--- Group Coach & Gymnast Assignments
--- -------------------------------------------------------
 INSERT INTO group_coaches (group_id, coach_id, assigned_date) VALUES
 (1, 1, '2026-01-15'),
 (2, 1, '2026-01-15'),
@@ -246,9 +175,6 @@ INSERT INTO group_gymnasts (group_id, gymnast_id, assigned_date) VALUES
 (3, 2, '2025-09-05'),
 (3, 1, '2026-08-01');
 
--- -------------------------------------------------------
--- Training Sessions (past completed + upcoming scheduled)
--- -------------------------------------------------------
 INSERT INTO training_sessions (group_id, coach_id, session_date, start_time, end_time, location, status, notes) VALUES
 (1, 1, DATE_SUB(CURDATE(), INTERVAL 6 DAY), '15:00:00', '16:30:00', 'Main Hall A',         'Completed', 'Basic rolls, handstands, and warm-up drills.'),
 (2, 1, DATE_SUB(CURDATE(), INTERVAL 4 DAY), '16:30:00', '18:00:00', 'Beam & Bars Studio',  'Completed', 'Beam dismounts and floor routine transitions.'),
@@ -258,27 +184,18 @@ INSERT INTO training_sessions (group_id, coach_id, session_date, start_time, end
 (3, 2, DATE_ADD(CURDATE(), INTERVAL 3 DAY), '17:00:00', '18:45:00', 'Vault & Tumbling Pit','Scheduled', 'Competition vault scoring practice.'),
 (3, 2, DATE_ADD(CURDATE(), INTERVAL 5 DAY), '09:00:00', '11:00:00', 'Main Hall A',         'Scheduled', 'Weekend conditioning and strength circuit.');
 
--- -------------------------------------------------------
--- Attendance (for completed sessions)
--- -------------------------------------------------------
 INSERT INTO attendance (session_id, gymnast_id, status, recorded_by, notes) VALUES
 (1, 3, 'Present', 3, 'Great energy and focus.'),
 (2, 1, 'Present', 3, 'Completed full beam sequence cleanly.'),
 (3, 2, 'Present', 4, 'Consistent vault landings.'),
 (3, 1, 'Absent',  4, 'Excused - school athletics event.');
 
--- -------------------------------------------------------
--- Memberships (active, expiring soon, and expired)
--- -------------------------------------------------------
 INSERT INTO memberships (gymnast_id, membership_type, start_date, end_date, status, fee, notes) VALUES
 (1, 'Quarterly', DATE_SUB(CURDATE(), INTERVAL 75 DAY),  DATE_ADD(CURDATE(), INTERVAL 15 DAY),  'Active',  950.00,  'Term renewal due soon.'),
 (2, 'Annual',    DATE_SUB(CURDATE(), INTERVAL 185 DAY), DATE_ADD(CURDATE(), INTERVAL 180 DAY), 'Active',  3200.00, 'Full-year squad membership paid.'),
 (3, 'Monthly',   DATE_SUB(CURDATE(), INTERVAL 60 DAY),  DATE_SUB(CURDATE(), INTERVAL 30 DAY),  'Expired', 350.00,  'Initial starter month completed.'),
 (3, 'Monthly',   DATE_SUB(CURDATE(), INTERVAL 8 DAY),   DATE_ADD(CURDATE(), INTERVAL 22 DAY),  'Active',  350.00,  'Current monthly plan.');
 
--- -------------------------------------------------------
--- Centre Settings
--- -------------------------------------------------------
 INSERT INTO centre_settings (setting_key, setting_value) VALUES
 ('centre_name',    'TL Fusion Gymnastics'),
 ('centre_address', '124 Olympic Way, Polokwane, 0699'),
@@ -286,9 +203,6 @@ INSERT INTO centre_settings (setting_key, setting_value) VALUES
 ('centre_email',   'info@fusiongymnastics.co.za'),
 ('centre_website', 'https://fusiongymnastics.co.za');
 
--- -------------------------------------------------------
--- Activity Logs
--- -------------------------------------------------------
 INSERT INTO activity_logs (user_id, action, details, ip_address) VALUES
 (2, 'UPDATE_SETTINGS',   'Configured TL Fusion Gymnastics profile.',                                   '127.0.0.1'),
 (2, 'CREATE_GYMNAST',    'Enrolled gymnasts Shamain Mohlala, Khuliso Mamburu, and Swaiba Patel.',       '127.0.0.1'),
